@@ -1,6 +1,7 @@
 本文章参考`Kaldi`的`hkust`例子数据准备生成的内容总结的。官网上也有数据准备[相关的文章](https://shiweipku.gitbooks.io/chinese-doc-of-kaldi/content/data_preparation.html)，写得比这里好。这里主要作为个人的记录。`Kaldi`数据准备分为几个阶段。
 * 数据准备阶段，一般在`prep_data`之类名字的脚本里面
 * 字典准备阶段，一般在`prep_dict`之类名字的脚本里面
+
 本文主要讲的是data文件夹下面的不同文件夹以及其相关的内容。主要有三中类型的文件夹。
 * `train`相关的文件夹
 * `lang`的文件夹，通过`local/dict`的文件生成

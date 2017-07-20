@@ -57,6 +57,46 @@ steps/train_mono.sh --boost-silence 1.25 --nj 10 --cmd "$train_cmd" \
 data/train_10k data/lang exp/mono_10k
 ```
 #### 进行对齐
+这一个步骤和上一个步骤比较相似。但是这里需要用到上一个步骤训练出来的模型，所以上一个步骤的输出成为了这一个步骤的输入。
 ```
+steps/align_si.sh --boost-silence 1.25 --nj 16 --cmd "$train_cmd" \
+data/train data/lang exp/mono_10k exp/mono_ali || exit 1;
 ```
 ### 2.7 三音素模型的训练和对齐
+训练三音素模型的时候常常需要用到两个参数，一个参数是HMM状态的数目，一个是高斯分布的数目。HMM状态的数目需要由总共多少个音素来决定的。比方说，有50个音素。那HMM状态选择50个理论上就足够了。但是，为了达到更好的效果，每一个音素都划分成开始-中间-结束三个阶段。这样以来，就需要有150个HMM状态了。状态数理论上要和音素数相匹配，但是不一定要相等。下面是通过不停迭代的方式，不停优化模型的过程。这是一个不错的例子。
+```
+# 训练delta
+steps/train_deltas.sh --boost-silence 1.25 --cmd "$train_cmd" \
+2000 10000 data/train data/lang exp/mono_ali exp/tri1 || exit 1;
+
+# 对齐上面训练delta的结果
+steps/align_si.sh --nj 24 --cmd "$train_cmd" \
+data/train data/lang exp/tri1 exp/tri1_ali || exit 1;
+
+# 训练 delta + delta-delta 三音素模型
+steps/train_deltas.sh --cmd "$train_cmd" \
+2500 15000 data/train data/lang exp/tri1_ali exp/tri2a || exit 1;
+
+# 对齐 delta + delta-delta 三音素模型
+steps/align_si.sh --nj 24 --cmd "$train_cmd" \
+--use-graphs true data/train data/lang exp/tri2a exp/tri2a_ali || exit 1;
+
+# 训练 LDA-MLLT 三音素模型
+steps/train_lda_mllt.sh --cmd "$train_cmd" \
+3500 20000 data/train data/lang exp/tri2a_ali exp/tri3a || exit 1;
+
+# 使用 fMMLR，对齐 LDA-MLLT 三音素模型
+steps/align_fmllr.sh --nj 32 --cmd "$train_cmd" \
+data/train data/lang exp/tri3a exp/tri3a_ali || exit 1;
+
+# 训练 SAT 三音素模型
+steps/train_sat.sh --cmd "$train_cmd" \
+4200 40000 data/train data/lang exp/tri3a_ali exp/tri4a || exit 1;
+
+# 使用 fMMLR，对齐 SAT 三音素模型
+steps/align_fmllr.sh --cmd "$train_cmd" \
+data/train data/lang exp/tri4a exp/tri4a_ali || exit 1;
+```
+
+## 最后的话
+为了更好的效果，可以在训练模型那里加入神经网络进行模型训练。在Kaldi里面也有很多相关的脚本。这一部分涉及很多东西，限于篇幅，这里先不讲。如果有机会会新开一个笔记进行这方面的讲解。

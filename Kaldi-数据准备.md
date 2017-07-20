@@ -86,7 +86,7 @@ utils/prepare_lang.sh data/local/dict "<UNK>" data/local/lang data/lang
 * `data/lang`: 输出目录
 * `--share-silence-phones`: 一个可以添加的重要选项，表示各种静音音素共享概率，默认为false。
 
-## `local`
+## local（存放输入文件）
 `local`文件夹是用来存放输入文件以及临时文件的地方。这是目前本人的理解，如果有误恳请纠正。
 ### local/dict
 * `words.txt`: 每一个单词的列表

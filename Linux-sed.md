@@ -3,9 +3,9 @@
 本文会参考众多网上`sed`的教程，做一个记录和整合，当做自己今后的备忘录。
 
 主要参考的教程如下所示：
-* [酷壳 sed 简明教程](http://coolshell.cn/articles/9104.html)
-* [zhengheng.me sed简明使用教程](https://zhengheng.me/2015/11/12/sed-course/)
-* [runoob笨鸟教程，Linux sed命令](http://www.runoob.com/linux/linux-comm-sed.html)
+* [《sed 简明教程》酷壳](http://coolshell.cn/articles/9104.html)
+* [《sed简明使用教程》zhengheng.me](https://zhengheng.me/2015/11/12/sed-course/)
+* [《Linux sed命令》runoob笨鸟教程](http://www.runoob.com/linux/linux-comm-sed.html)
 
 ## 一些基本的认识
 1. 存在一个`pattern space`的空间，可以想象成一个暂存的空间。
@@ -27,6 +27,10 @@
 * 要匹配的字符串或者正则：匹配的部分，而如果使用s命令，则是后面需要被替换的部分
 * 要用于替换的字符串
 * 模式：常用模式是`g`，即全部匹配。如果是`1`，则表示匹配第一个。`3g`则表示从第三行开始到最后。
+例子：
+```
+sed "3,6s/my/your/g" pets.txt
+```
 
 #### 常用正则
 * `^`表示以什么开头。
@@ -39,7 +43,7 @@
 * `[^]`指定不存在。
 
 #### 多个匹配和圆括号匹配
-制定多个匹配方式，连续操作。
+指定多个匹配方式，连续操作。
 ```
 sed -e '1,3s/my/your/g' -e '3,$s/This/That/g' my.txt
 ```
@@ -76,4 +80,4 @@ sed '3,6 {/This/{/fish/d}}' pets.txt
 sed '1,${/This/d;s/^ *//g}' pets.txt
 ```
 ### 使用Pattern Space
-熟练使用`sed`的`Pattern Space`可以实现很多很神奇的功能。比如翻转行等等。由于目前本人用得不多，所以这里不加赘述。感兴趣可以看看上面的教程。
+熟练使用`sed`的`Pattern Space`可以实现很多很神奇的功能。比如翻转行等等。由于目前本人用得不多，所以这里不加赘述。感兴趣可以看看上面`酷壳`的教程。

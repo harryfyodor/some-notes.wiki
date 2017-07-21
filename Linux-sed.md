@@ -2,7 +2,10 @@
 
 本文会参考众多网上`sed`的教程，做一个记录和整合，当做自己今后的备忘录。
 
-http://coolshell.cn/articles/9104.html
+主要参考的教程如下所示：
+* [酷壳 sed 简明教程](http://coolshell.cn/articles/9104.html)
+* [zhengheng.me sed简明使用教程](https://zhengheng.me/2015/11/12/sed-course/)
+* [runoob笨鸟教程，Linux sed命令](http://www.runoob.com/linux/linux-comm-sed.html)
 
 ## 一些基本的认识
 1. 存在一个`pattern space`的空间，可以想象成一个暂存的空间。
@@ -15,9 +18,8 @@ http://coolshell.cn/articles/9104.html
 -n 不把`pattern space`的内容打印出来
 
 ## 命令
-### 理解 /
 ### s命令
-s命令用于匹配。下面是常用的格式。
+`s`命令用于匹配。下面是常用的格式。
 ```
 范围s/要匹配的字符串或者正则/要用于替换的字符串/模式
 ```
@@ -47,17 +49,31 @@ sed 's/This is my \([^,&]*\)\./\1/g' my.txt
 ```
 
 ### 其他命令
-#### N命令
+其他命令有多种使用的方式。主要针对下面从a到p命令来说，可以有如下的使用方式：
+* `操作的行数 命令 内容`，具体例子`sed "1 i This is my monkey" my.txt`。
+* `/匹配的字符串/命令 内容`，具体例子`sed "/fish/a This is my monkey" my.txt`。
+下面就介绍每一种命令的具体功能。
+* N命令
 要记住`sed`匹配的单位是行。而N命令则可以把计数行和偶数行用`\n`结合起来，共同匹配。
 ```
 sed 'N;s/my/your/' pets.txt
 ```
-#### a命令
-#### i命令
-#### c命令
-#### d命令
-#### p命令
+* `a`命令：`append`插入后面。
+* `i`命令：`insert`插入前面。
+* `c`命令：替换匹配行。
+* `d`命令：删除匹配行。
+* `p`命令：打印匹配行。
 
 ## 其他
 ### 打包命令
+打包命令颇有一种逻辑操作的感觉，所以下面用逻辑操作的角度来说一下：
+* 与操作。两个匹配方式都需要满足才能起作用。
+```
+sed '3,6 {/This/{/fish/d}}' pets.txt
+```
+* 或操作。两个匹配方式满足一个就可以操作。
+```
+sed '1,${/This/d;s/^ *//g}' pets.txt
+```
 ### 使用Pattern Space
+熟练使用`sed`的`Pattern Space`可以实现很多很神奇的功能。比如翻转行等等。由于目前本人用得不多，所以这里不加赘述。感兴趣可以看看上面的教程。

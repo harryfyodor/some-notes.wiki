@@ -59,6 +59,7 @@ sed 's/This is my \([^,&]*\)\./\1/g' my.txt
 * `/匹配的字符串/命令 内容`，具体例子`sed "/fish/a This is my monkey" my.txt`。
 下面就介绍每一种命令的具体功能。
 * N命令
+
 要记住`sed`匹配的单位是行。而N命令则可以把计数行和偶数行用`\n`结合起来，共同匹配。
 ```
 sed 'N;s/my/your/' pets.txt

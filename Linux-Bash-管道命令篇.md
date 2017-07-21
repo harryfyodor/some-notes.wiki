@@ -2,7 +2,7 @@
 
 主要参考了：
 * [鳥哥的 Linux 私房菜 -- 第十章、認識與學習BASH](http://linux.vbird.org/linux_basic/0320bash.php#pipe)
-* [benwwchen/som-notes -- Some Unix Commands](https://github.com/benwwchen/some-notes/wiki/Some-Unix-Commands)
+* [benwwchen/some-notes -- Some Unix Commands](https://github.com/benwwchen/some-notes/wiki/Some-Unix-Commands)
 
 ## 获取命令
 ### cut

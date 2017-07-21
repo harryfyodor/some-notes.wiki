@@ -1,1 +1,1 @@
-Welcome to the harry_blog wiki!
+Welcome to my notes!

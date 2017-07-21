@@ -80,8 +80,8 @@ tab 换成空格
 col [-xb]
 -x: tab 换成空格（一般8个）
 ```
-expand [t] file
 ```
+expand [t] file
 -t: 每个 tab 换成多少空格
 (unexpand: 把空格换成 tab)
 ```

@@ -71,5 +71,64 @@ while(<>) {
 ```
 printf “The items are:\n”. (“%10s\n”x @items), @items;
 ```
+文件句柄
+```
+$ ./your_program <dino >Wilma # dino输入，输出Wilma
+$ cat fred barney | sort | ./your_program | grep something | lpr #管道
+$netstat | ./your_program 2>/tmp/my_errors # 错误日志输出到文件
+```
+文件句柄的打开
+```
+open CONFIG, “dino”;
+open CONFIG, “<dino”;
+open BEDROCK, “>fred”;
+open LOG, “>>logfile”;
+```
+退出
+```
+if(!open LOG, “>>logfile”){
+  die “Cannot create logfile:$!”; # $!是系统给出的信息
+}
+```
 
+## 哈希
+类似JavaScript的Object。key-value。
+```
+$hash{$some_key}
+# 引用整个hash
+my %hash = (
+  "name" => "harry"
+);
+my @k = keys %hash; # 取keys
+my @v = values %hash; # 取values
+```
+each函数 exists函数 delete函数
+```
+#each
+while (($key, $value) = each %hash){
+  print “$key => $value\n”;
+}
+exists函数
+if(exists $books{$dino}){
+  print “Hey, there’s a libaray card for dino!\n”;
+}
+delete函数
+delete $books{$person};
+```
 
+正则表达式
+* 写在斜杠之间 `//`
+* `*`为任意个。`+`为>=1个。`？`为0/1个。{8}特定次数。
+* `|`选择符
+* `[A-Za-z0-9_]`等价与`\w`
+* 补集常用：`[^\d]`, `[^\w]`, 和`[^\s]`
+* `m//`可以使用`m%https://%`来匹配.更换符号。和qw一样。
+* 修饰符。
+* ^开头串锚点。$结尾锚点。`\bword\B`词语锚点。
+* 绑定操作符`=~`。含义：这个模式默认将对`$_`进行匹配,但此时将对左边的字符串进行匹配。
+* 匹配模式之后，`$1`直接保存在内存里。
+* 优先级(高到低)：
+  * ()
+  * *+?
+  * ^$\b\B
+  * |

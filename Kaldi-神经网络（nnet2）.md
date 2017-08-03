@@ -3,18 +3,20 @@
 
 ## 1 介绍
 必要条件GMM-HMM
+
 DNN是一个工具，输入输出
+
 EM算法align，此时不需要
+
 初始值由语音的帧，对比神经网络和真实的音素，通过loss function 和 backpropigation不停训练
 得到最佳的权值和偏置
 
 ## 2 训练DNN
 以`kaldi/egs/wsj/s5/local/online/run_nnet2_baseline.sh`为例子修改的
 
-整体流程
-### 2.1 DNN训练前的准备
-### 2.2 进行训练
+### 2.2 流程
 #### 2.2.1 总述
+每一个步骤是怎样的
 #### 2.2.2 检查文件
 要提前先GMM-HMM并align
 需要至少有以下的文件
@@ -52,4 +54,4 @@ nnet-am-transition
 #### 2.2.7 不停循环
 训练，接近参数值
 nnet-train-parallel
-### 2.3 decode解码检查
+### 2.2 decode解码检查
